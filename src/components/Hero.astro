@@ -3,6 +3,14 @@ import Icon from "./Icon.astro";
 import Cta from "./Cta.astro";
 import SimpleBrand from "./SimpleBrand.astro";
 import { occupations, phone } from "../data/content.js";
+
+/* Drop a loop in at /images/hero-broker.mp4 and flip this to true — the
+   jpg stays as the poster and the no-JS / reduced-motion fallback, same
+   arrangement as the Simple Insurance hero. */
+const useVideo = false;
+const poster = "/images/hero-project-manager.jpg";
+const alt =
+  "Two site workers in hard hats and hi-vis vests talking on a steel-framed building site, one holding a tablet and rolled plans";
 ---
 
 <section class="hero surface-ink" id="top">
@@ -114,12 +122,28 @@ import { occupations, phone } from "../data/content.js";
 
   <!-- Sub-brand moment: who is actually behind this -->
   <figure class="hero__broker" data-reveal="scale">
-    <img
-      src="/images/hero-project-manager.jpg"
-      alt="A project manager in a collared shirt and hi-vis vest checking plans on a tablet at a building site"
-      width="1800" height="1200" loading="eager" decoding="async"
-      data-parallax="0.06"
-    />
+    {useVideo ? (
+      <video
+        class="hero__broker-media"
+        data-hero-video
+        autoplay muted loop playsinline
+        preload="metadata"
+        poster={poster}
+        aria-label={alt}
+        data-parallax="0.06"
+      >
+        <source src="/images/hero-broker.mp4" type="video/mp4" />
+      </video>
+    ) : (
+      <img
+        class="hero__broker-media"
+        src={poster}
+        alt={alt}
+        width="1344" height="756"
+        loading="eager" decoding="async"
+        data-parallax="0.06"
+      />
+    )}
     <figcaption class="hero__broker-card">
       <span class="hero__broker-label">Your insurance broker</span>
       <span class="hero__broker-brand"><SimpleBrand tone="light" height={30} /></span>
@@ -393,11 +417,12 @@ import { occupations, phone } from "../data/content.js";
     overflow: hidden;
     aspect-ratio: 1800 / 760;
   }
-  .hero__broker img {
+  .hero__broker-media {
     width: 100%;
     height: 112%;
     margin-top: -6%;
     object-fit: cover;
+    /* keeps both figures' heads in frame on the wide desktop crop */
     object-position: 50% 42%;
     will-change: transform;
   }

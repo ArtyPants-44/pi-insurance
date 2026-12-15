@@ -5,13 +5,31 @@ in at these exact names and nothing else needs changing.
 
 | File | Used in | Size | Notes |
 |---|---|---|---|
-| `hero-project-manager.jpg` | Hero broker figure | 1800×1200 | Live site alt: "A project manager in a collared shirt and hi-vis vest checking plans on a tablet at a building site" |
+| `hero-project-manager.jpg` | Hero broker figure | 1344×756 | **supplied** — doubles as the video poster |
+| `hero-broker.mp4` | Hero broker figure | 1920×1080 | *optional* — see below |
 | `step-occupation.jpg` | How it works — step 01 | 900×1000 | Portrait |
 | `step-enquiry.jpg` | How it works — step 02 | 900×1000 | Portrait |
 | `step-call.jpg` | How it works — step 03 | 900×1000 | Portrait |
 | `broker-alex.jpg` | Talk to a broker | 1920×1080 | Sits under a heavy scrim; a darker frame suits it |
 | `og-card.jpg` | Social share | 1200×630 | |
 | `favicon.svg` | Browser tab | — | Currently a typeset "PI" on brand blue |
+
+## Hero video
+
+The hero figure is already a video slot. Drop a loop in at
+`public/images/hero-broker.mp4` and flip `useVideo` to `true` at the top
+of `Hero.astro` — the jpg stays as the poster and as the no-JS fallback,
+and `motion.js` freezes the loop on the poster frame under
+`prefers-reduced-motion`.
+
+Same encode settings that worked for the Simple Insurance hero: H.264,
+no audio track (autoplay needs this), `-crf 27`, `-movflags +faststart`.
+That took a 2.9 MB source down to 1.2 MB. Send the raw file and I'll
+compress it and pull the poster from frame one.
+
+Note the desktop crop is wide (1800:760) and keeps roughly the middle
+75% of the frame vertically — worth composing for if the video is shot
+fresh.
 
 ## Logo
 
