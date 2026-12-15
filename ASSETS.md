@@ -15,20 +15,41 @@ in at these exact names and nothing else needs changing.
 
 ## Logo
 
-`src/components/Brand.astro` uses the **real** Simple symbol paths, but
-the "PI insurance" wordmark is set in Manrope rather than outlined,
-because figma.com is unreachable from the build environment.
+Done — both supplied exports are in, as real outlined paths in
+`src/data/logo.js` and rendered through `Brand.astro`.
 
-Export these from `logo-final` and I'll swap them in:
+The two variants are **not** an inversion of each other, so `tone` picks a
+fill set rather than flipping colours:
 
-- `PI-logo-white` (1783:1228)
-- `PI-logo-reserve-01` (1783:1260)
-- `PI-logo-reserve-02` (1783:1290)
-- `simple-icon-PI` (1783:1349) and `simple-icon-PI-reserve` (1783:1348)
+| | Tile | S | Dot | Wordmark |
+|---|---|---|---|---|
+| `tone="dark"` — light surfaces (`PI-logo-white`) | ink | PI blue | white | ink |
+| `tone="light"` — PI/700+ surfaces (`PI-logo-reserve-02`) | PI blue | near-black | white | white |
 
-Export as SVG with "Include 'id' attribute" off. Don't worry about
-colour — fills get stripped on import and mapped to `currentColor` so one
-file works on both light and dark surfaces.
+"PI" stays `#7287F5` in both. Variants: `lockup`, `stacked` (symbol over
+"simpleinsurance", for the mobile nav), `symbol`. `favicon.svg` is
+generated from the reverse symbol — the blue tile reads far better at
+16px than an ink one.
+
+**One thing to check:** both exports ship the divider as
+`stroke="black"`, which on `PI-logo-reserve-02` would be invisible against
+a dark surface. I treated that as an export slip and set it to match the
+wordmark (45% white) on the dark variant. If the divider is meant to be
+absent on the reverse, say so and I'll drop it.
+
+Still outstanding: `PI-logo-reserve-01`. I don't know how it differs from
+`-02`, so nothing uses it.
+
+### The parent brand
+
+`SimpleBrand.astro` carries the **Simple Insurance** lockup, used in the
+two places the page names who the broker actually is — the hero "Your
+insurance broker" card and the "Arranged by" panel. PI Insurance is the
+brand; Simple Insurance is the broker arranging the cover, so those two
+moments must show the Simple mark. Kept as a separate component on
+purpose: they're different marks with different meanings, not two skins of
+one thing.
+
 
 ## Pattern shapes
 
