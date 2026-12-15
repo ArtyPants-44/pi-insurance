@@ -44,8 +44,12 @@ function initScrollParallax() {
     items.forEach((el) => {
       const speed = parseFloat(el.dataset.parallax) || 0.15;
       const rect = el.getBoundingClientRect();
-      // progress: -1 (just below viewport) → 1 (just above)
-      const progress = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
+      // progress: -1 (just below viewport) → 1 (just above).
+      // Clamped: past the viewport the raw ratio keeps growing, so an
+      // element with limited overhang (the hero figure) would translate
+      // far enough to expose its own frame edge.
+      const raw = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
+      const progress = Math.max(-1, Math.min(1, raw));
       const shift = -progress * speed * 100;
       el.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
     });

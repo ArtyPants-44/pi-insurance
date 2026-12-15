@@ -5,7 +5,7 @@ in at these exact names and nothing else needs changing.
 
 | File | Used in | Size | Notes |
 |---|---|---|---|
-| `hero-project-manager.jpg` | Hero broker figure | 1344×756 | **supplied** — doubles as the video poster |
+| `hero-engineer.jpg` | Hero broker figure | 1456×816 | **supplied** — exposure reduced ~0.47 EV; doubles as the video poster |
 | `hero-broker.mp4` | Hero broker figure | 1920×1080 | *optional* — see below |
 | `step-occupation.jpg` | How it works — step 01 | 900×1000 | Portrait |
 | `step-enquiry.jpg` | How it works — step 02 | 900×1000 | Portrait |

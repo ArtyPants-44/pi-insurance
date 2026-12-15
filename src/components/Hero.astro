@@ -9,7 +9,7 @@ import Eyebrow from "./Eyebrow.astro";
    jpg stays as the poster and the no-JS / reduced-motion fallback, same
    arrangement as the Simple Insurance hero. */
 const useVideo = false;
-const poster = "/images/hero-project-manager.jpg";
+const poster = "/images/hero-engineer.jpg";
 const alt =
   "Two site workers in hard hats and hi-vis vests talking on a steel-framed building site, one holding a tablet and rolled plans";
 ---
@@ -129,7 +129,7 @@ const alt =
         preload="metadata"
         poster={poster}
         aria-label={alt}
-        data-parallax="0.06"
+        data-parallax="0.18"
       >
         <source src="/images/hero-broker.mp4" type="video/mp4" />
       </video>
@@ -140,7 +140,7 @@ const alt =
         alt={alt}
         width="1344" height="756"
         loading="eager" decoding="async"
-        data-parallax="0.06"
+        data-parallax="0.18"
       />
     )}
     <figcaption class="hero__broker-card">
@@ -417,11 +417,17 @@ const alt =
     aspect-ratio: 1800 / 760;
   }
   .hero__broker-media {
+    /* Absolutely positioned on purpose: a percentage margin-top resolves
+       against the container's WIDTH, which on a 2.37:1 frame overshoots
+       and leaves the bottom edge bare. top/bottom insets resolve against
+       height, so the overhang is a true, symmetric 12% each side — about
+       62px, enough for the parallax to travel +/-22px and never show an edge. */
+    position: absolute;
+    top: -12%;
+    left: 0;
     width: 100%;
-    height: 112%;
-    margin-top: -6%;
+    height: 124%;
     object-fit: cover;
-    /* keeps both figures' heads in frame on the wide desktop crop */
     object-position: 50% 42%;
     will-change: transform;
   }
