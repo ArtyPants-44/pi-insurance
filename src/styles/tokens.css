@@ -68,6 +68,10 @@
   --on-surface-accent: var(--pi-500);
   --on-surface-body: var(--pi-900);
   --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
   --on-surface-card: var(--c-white);
 
   /* ---- Type families (inherited) ---- */
@@ -158,26 +162,41 @@
 /* RULE 01 — LIGHT SURFACE: bg ≤ 200 → text ≥ 700 */
 .surface-white {
   --surface: var(--c-white);
-  --on-surface-heading: var(--pi-600);
-  --on-surface-accent: var(--pi-500);
+  --on-surface-heading: var(--pi-900);
+  --on-surface-accent: var(--pi-600);
+  --on-surface-accent-display: var(--pi-500);
   --on-surface-body: var(--pi-900);
   --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
   --on-surface-card: var(--c-white);
 }
 .surface-tint {
   --surface: var(--pi-30);
-  --on-surface-heading: var(--pi-700);
+  --on-surface-heading: var(--pi-900);
   --on-surface-accent: var(--pi-650);
+  --on-surface-accent-display: var(--pi-500);
   --on-surface-body: var(--pi-900);
   --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
   --on-surface-card: var(--c-white);
 }
 .surface-tint-deep {
   --surface: var(--pi-75);
-  --on-surface-heading: var(--pi-700);
+  --on-surface-heading: var(--pi-900);
   --on-surface-accent: var(--pi-650);
+  --on-surface-accent-display: var(--pi-550);
   --on-surface-body: var(--pi-900);
   --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
   --on-surface-card: var(--c-white);
 }
 
@@ -187,24 +206,39 @@
   --surface: var(--pi-800);
   --on-surface-heading: var(--c-white);
   --on-surface-accent: var(--pi-300);
+  --on-surface-accent-display: var(--pi-300);
   --on-surface-body: var(--c-white);
   --on-surface-muted: var(--pi-250);
+  --on-surface-eyebrow: var(--c-white);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--c-white);
+  --on-surface-link-hover: var(--c-white);
   --on-surface-card: var(--pi-700);
 }
 .surface-deepest {
   --surface: var(--pi-900);
   --on-surface-heading: var(--c-white);
   --on-surface-accent: var(--pi-400);
+  --on-surface-accent-display: var(--pi-400);
   --on-surface-body: var(--c-white);
   --on-surface-muted: var(--pi-250);
+  --on-surface-eyebrow: var(--c-white);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--c-white);
+  --on-surface-link-hover: var(--c-white);
   --on-surface-card: var(--pi-750);
 }
 .surface-ink {
   --surface: var(--pi-1000);
   --on-surface-heading: var(--pi-200);
   --on-surface-accent: var(--pi-400);
+  --on-surface-accent-display: var(--pi-400);
   --on-surface-body: var(--c-white);
   --on-surface-muted: var(--pi-300);
+  --on-surface-eyebrow: var(--c-white);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--c-white);
+  --on-surface-link-hover: var(--c-white);
   --on-surface-card: var(--pi-850);
 }
 

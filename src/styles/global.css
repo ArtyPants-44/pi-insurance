@@ -54,7 +54,9 @@ a { color: inherit; text-decoration: none; }
 .h-two-tone { color: var(--on-surface-heading); }
 .h-two-tone em {
   font-style: normal;
-  color: var(--on-surface-accent);
+  /* Display-only tone: brighter than --on-surface-accent, which has to
+     stay readable at link and label sizes. */
+  color: var(--on-surface-accent-display);
 }
 .h-two-tone .line { display: block; }
 
@@ -62,27 +64,40 @@ a { color: inherit; text-decoration: none; }
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   font-family: var(--font-primary);
   font-weight: 700;
   font-size: 13px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--on-surface-accent);
+  color: var(--on-surface-eyebrow);
 }
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
+/* Quarter disc + dot, sitting to the right of the text. The mark is
+   sized off the type so the lockup holds its proportions wherever
+   the eyebrow is used. */
+.eyebrow__mark {
+  height: 2.15em;
+  width: auto;
   flex: none;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform var(--dur-slow) var(--ease-out) 120ms;
+  overflow: visible;
 }
-[data-reveal].is-visible .eyebrow::before,
-.eyebrow[data-reveal].is-visible::before { transform: scaleX(1); }
+.eyebrow__disc,
+.eyebrow__dot {
+  transform-box: fill-box;
+  transform: scale(0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.eyebrow__disc { transform-origin: 0% 100%; transition-delay: 140ms; }
+.eyebrow__dot { transform-origin: 50% 50%; transition-delay: 240ms; }
+
+[data-reveal].is-visible .eyebrow__disc,
+[data-reveal].is-visible .eyebrow__dot,
+.eyebrow[data-reveal].is-visible .eyebrow__disc,
+.eyebrow[data-reveal].is-visible .eyebrow__dot { transform: scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow__disc, .eyebrow__dot { transform: scale(1); transition: none; }
+}
 
 /* ---------- Primary CTA ----------
    Inherited from Simple Insurance unchanged: the strongest family
@@ -162,6 +177,11 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   color: var(--on-surface-accent);
   cursor: pointer;
+  /* shrink-wrap so the rule spans label + arrow, not the parent box */
+  width: fit-content;
+  max-width: 100%;
+  align-self: start;
+  transition: color var(--dur-mid) var(--ease-out);
 }
 .link-arrow::after {
   content: "";
@@ -172,6 +192,9 @@ a { color: inherit; text-decoration: none; }
   transform: scaleX(0);
   transform-origin: right;
   transition: transform var(--dur-mid) var(--ease-out);
+}
+.link-arrow:hover, .link-arrow:focus-visible {
+  color: var(--on-surface-link-hover);
 }
 .link-arrow:hover::after, .link-arrow:focus-visible::after {
   transform: scaleX(1);

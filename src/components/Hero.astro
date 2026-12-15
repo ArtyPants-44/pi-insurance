@@ -3,6 +3,7 @@ import Icon from "./Icon.astro";
 import Cta from "./Cta.astro";
 import SimpleBrand from "./SimpleBrand.astro";
 import { occupations, phone } from "../data/content.js";
+import Eyebrow from "./Eyebrow.astro";
 
 /* Drop a loop in at /images/hero-broker.mp4 and flip this to true — the
    jpg stays as the poster and the no-JS / reduced-motion fallback, same
@@ -31,9 +32,7 @@ const alt =
   </div>
 
   <div class="container hero__inner">
-    <p class="eyebrow hero__eyebrow" data-reveal style="--i:0">
-      For Australian professionals
-    </p>
+    <Eyebrow class="hero__eyebrow" data-reveal style="--i:0">For Australian professionals</Eyebrow>
 
     <h1 class="display hero__title h-two-tone" data-reveal style="--i:1">
       <span class="line">Professional indemnity</span>
@@ -214,7 +213,7 @@ const alt =
 
   /* ---- Copy ---- */
   .hero__inner { position: relative; text-align: center; }
-  .hero__eyebrow { color: var(--pi-400); }
+  .hero__eyebrow { --on-surface-eyebrow: var(--c-white); --eyebrow-dot: var(--c-white); }
 
   .hero__title {
     margin-top: 22px;

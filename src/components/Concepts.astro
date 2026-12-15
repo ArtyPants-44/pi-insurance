@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { concepts } from "../data/content.js";
+import Eyebrow from "./Eyebrow.astro";
 
 /* The claims-made concept is the one people get wrong, and it is
    inherently a timeline, so it gets a wider card and a drawn one
@@ -12,7 +13,7 @@ const rest = concepts.filter((c) => !c.feature);
 <section class="con section surface-deep" id="how-pi-works">
   <div class="container">
     <header class="con__head" data-reveal>
-      <p class="eyebrow">Know your cover</p>
+      <Eyebrow>Know your cover</Eyebrow>
       <h2 class="h2 con__title h-two-tone">
         <span class="line">How PI works,</span>
         <em class="line">in plain English</em>
@@ -146,7 +147,9 @@ const rest = concepts.filter((c) => !c.feature);
     line-height: 1.6;
     color: var(--pi-200);
   }
-  .con-card__link { margin-top: auto; padding-top: 8px; color: var(--pi-300); }
+  /* Set the token, not `color` — a direct colour here would out-rank
+     the global :hover rule and strand the link on its resting tone. */
+  .con-card__link { margin-top: auto; padding-top: 8px; --on-surface-accent: var(--pi-300); }
 
   /* ---- Feature card ---- */
   .con-card--feature {
