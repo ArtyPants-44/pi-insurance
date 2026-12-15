@@ -38,6 +38,13 @@
   --pi-950: #13193b;
   --pi-1000: #0a0e24;
 
+  /* ---- Parent brand (Simple Insurance) ----
+     Used only where Simple is the one speaking: the "Arranged by"
+     panel and the hero broker card. Values are taken from the Simple
+     logo artwork, so the green matches the mark exactly. */
+  --simple-green: #59bf7a;
+  --simple-ink: #102317;
+
   /* ---- Secondary (shared with Simple Insurance — the family tie) ---- */
   --c-secondary-100: #fdf0ee;
   --c-secondary-200: #fbcdc9;

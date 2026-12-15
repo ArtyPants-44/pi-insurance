@@ -139,8 +139,11 @@ import Eyebrow from "./Eyebrow.astro";
     flex: none;
     margin-top: 1px;
     border-radius: var(--radius-full);
-    background: var(--pi-500);
-    color: var(--pi-1000);
+    /* Simple green, not PI blue: this panel is the parent brand
+       speaking. Green tile + deep-green glyph is the logo's own
+       pairing, so the ticks read off the lockup above them. */
+    background: var(--simple-green);
+    color: var(--simple-ink);
   }
 
   @media (max-width: 920px) {
