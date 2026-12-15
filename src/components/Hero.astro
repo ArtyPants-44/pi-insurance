@@ -1,0 +1,435 @@
+---
+import Icon from "./Icon.astro";
+import Cta from "./Cta.astro";
+import Brand from "./Brand.astro";
+import { occupations, phone } from "../data/content.js";
+---
+
+<section class="hero surface-ink" id="top">
+  <!-- Aurora glow + logo-derived shapes, drifting on scroll and cursor -->
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__aurora hero__aurora--a" data-cursor-parallax="30"></span>
+    <span class="hero__aurora hero__aurora--b" data-cursor-parallax="-22"></span>
+    <span class="hero__aurora hero__aurora--c" data-cursor-parallax="16"></span>
+
+    <svg class="hero__shape hero__shape--tl" viewBox="0 0 220 105" data-parallax="0.12">
+      <path d="M167.404 105C196.452 105 220 81.495 220 52.5C220 23.5051 196.452 0 167.404 0C138.356 0 114.807 23.5051 114.807 52.5C114.807 81.495 138.356 105 167.404 105Z" fill="var(--pi-700)" />
+      <path d="M105.155 0C47.0858 0 0 46.9996 0 104.962H105.155V0Z" fill="var(--pi-500)" />
+    </svg>
+    <svg class="hero__shape hero__shape--br" viewBox="0 0 220 105" data-parallax="-0.08">
+      <path d="M105.155 0C47.0858 0 0 46.9996 0 104.962H105.155V0Z" fill="var(--pi-600)" />
+    </svg>
+    <div class="hero__grid"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <p class="eyebrow hero__eyebrow" data-reveal style="--i:0">
+      For Australian professionals
+    </p>
+
+    <h1 class="display hero__title h-two-tone" data-reveal style="--i:1">
+      <span class="line">Professional indemnity</span>
+      <span class="line">insurance <em>for your work</em></span>
+    </h1>
+
+    <p class="body-lg hero__lede" data-reveal style="--i:2">
+      Find your occupation, see what cover clients and regulators ask for,
+      and get real quotes through an insurance broker.
+    </p>
+
+    <!-- Occupation finder: the one thing this site should do well -->
+    <div class="hero__finder" data-reveal style="--i:3">
+      <div class="finder" data-finder>
+        <label class="finder__label" for="occupation-search">What do you do?</label>
+        <div class="finder__shell">
+        <div class="finder__field">
+          <span class="finder__icon" aria-hidden="true">
+            <Icon name="search" size={22} stroke={2.2} />
+          </span>
+          <input
+            id="occupation-search"
+            class="finder__input"
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            aria-expanded="false"
+            aria-controls="occupation-results"
+            aria-autocomplete="list"
+            placeholder="e.g. architect, bookkeeper, drafter"
+            data-finder-input
+          />
+          <button class="finder__clear" type="button" data-finder-clear aria-label="Clear search">
+            <Icon name="close" size={18} stroke={2.6} />
+          </button>
+        </div>
+
+        <ul class="finder__results" id="occupation-results" role="listbox" data-finder-results>
+          {occupations.map((o) => (
+            <li role="presentation">
+              <a
+                href={o.href}
+                class="finder__result"
+                role="option"
+                aria-selected="false"
+                data-finder-item
+                data-label={o.label}
+                data-terms={o.terms.join(" ")}
+              >
+                <span class="finder__result-icon" aria-hidden="true">
+                  <Icon name={o.icon} size={22} />
+                </span>
+                <span class="finder__result-text">
+                  <span class="finder__result-label">{o.label}</span>
+                  <span class="finder__result-tag">{o.tag}</span>
+                </span>
+                <span class="finder__result-arrow" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={20} />
+                </span>
+              </a>
+            </li>
+          ))}
+          <li class="finder__empty" data-finder-empty hidden>
+            <span>No match yet — we cover far more than this list.</span>
+            <a href="/enquiry/" class="link-arrow">
+              Tell us what you do
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+          </li>
+        </ul>
+        </div>
+        <p class="finder__hint" data-finder-hint>
+          Nine most-asked occupations. <a href="/occupations/">See all occupations</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__actions" data-reveal style="--i:4">
+      <Cta label="Make an enquiry" href="/enquiry/" />
+      <a href={phone.href} class="btn-ghost hero__call">
+        <Icon name="phone" size={18} stroke={2.4} />
+        Call {phone.display}
+      </a>
+    </div>
+  </div>
+
+  <!-- Sub-brand moment: who is actually behind this -->
+  <figure class="hero__broker" data-reveal="scale">
+    <img
+      src="/images/hero-project-manager.jpg"
+      alt="A project manager in a collared shirt and hi-vis vest checking plans on a tablet at a building site"
+      width="1800" height="1200" loading="eager" decoding="async"
+      data-parallax="0.06"
+    />
+    <figcaption class="hero__broker-card">
+      <span class="hero__broker-label">Your insurance broker</span>
+      <span class="hero__broker-brand"><Brand variant="lockup" tone="light" height={34} /></span>
+      <span class="hero__broker-line">We find a policy that fits what you do.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: clamp(130px, 17vh, 190px);
+  }
+
+  /* ---- Backdrop ---- */
+  .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+
+  .hero__aurora {
+    position: absolute;
+    border-radius: var(--radius-full);
+    filter: blur(90px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+  .hero__aurora--a {
+    width: 46vw; height: 46vw; min-width: 420px; min-height: 420px;
+    top: -14%; left: -8%;
+    background: var(--pi-600);
+  }
+  .hero__aurora--b {
+    width: 38vw; height: 38vw; min-width: 340px; min-height: 340px;
+    top: 4%; right: -6%;
+    background: var(--pi-500);
+    opacity: 0.34;
+  }
+  .hero__aurora--c {
+    width: 30vw; height: 30vw; min-width: 280px; min-height: 280px;
+    bottom: 18%; left: 38%;
+    background: var(--pi-700);
+    opacity: 0.4;
+  }
+
+  .hero__shape { position: absolute; will-change: transform; opacity: 0.5; }
+  .hero__shape--tl {
+    width: clamp(130px, 15vw, 230px);
+    top: 13%; left: 2.5%;
+    transform: rotate(180deg);
+  }
+  .hero__shape--br {
+    width: clamp(110px, 13vw, 200px);
+    bottom: 26%; right: 2%;
+    opacity: 0.35;
+  }
+
+  /* faint grid, keeps the deep field from reading as flat black */
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(142, 164, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(142, 164, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(70% 55% at 50% 30%, #000 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(70% 55% at 50% 30%, #000 0%, transparent 100%);
+  }
+
+  /* ---- Copy ---- */
+  .hero__inner { position: relative; text-align: center; }
+  .hero__eyebrow { color: var(--pi-400); }
+
+  .hero__title {
+    margin-top: 22px;
+    max-width: 17ch;
+    margin-inline: auto;
+    color: var(--c-white);
+  }
+  /* Image-overlay rule: white text, one PI/300 accent phrase */
+  .hero__title em { color: var(--pi-300); }
+
+  .hero__lede {
+    max-width: 52ch;
+    margin: 24px auto 0;
+    color: var(--pi-200);
+  }
+
+  /* ---- Finder ---- */
+  .hero__finder {
+    position: relative;
+    z-index: 5;
+    margin-top: clamp(32px, 4.5vw, 48px);
+  }
+  .finder {
+    position: relative;
+    max-width: 580px;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .finder__label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--pi-200);
+    text-align: center;
+  }
+  .finder__shell { position: relative; }
+  .finder__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 6px 20px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1.5px solid rgba(174, 191, 255, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .finder.is-active .finder__field {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--pi-400);
+    box-shadow: 0 0 0 5px rgba(114, 135, 245, 0.18);
+  }
+  .finder__icon { color: var(--pi-300); flex: none; display: grid; }
+  .finder__input {
+    flex: 1;
+    min-width: 0;
+    padding-block: 15px;
+    border: 0;
+    background: transparent;
+    color: var(--c-white);
+    font-size: 17px;
+    outline: none;
+  }
+  .finder__input::placeholder { color: rgba(201, 213, 255, 0.6); }
+
+  .finder__clear {
+    display: none;
+    place-items: center;
+    width: 34px; height: 34px;
+    flex: none;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--pi-200);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .finder__clear:hover { background: rgba(255, 255, 255, 0.2); }
+  .finder.has-query .finder__clear { display: grid; }
+
+  .finder__results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0; right: 0;
+    z-index: 20;
+    max-height: min(46vh, 380px);
+    overflow-y: auto;
+    list-style: none;
+    padding: 8px;
+    margin: 0;
+    border-radius: var(--radius-md);
+    background: #101533;
+    border: 1px solid rgba(174, 191, 255, 0.24);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .finder.is-open .finder__results {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .finder__result {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    color: var(--c-white);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .finder__result[hidden] { display: none; }
+  .finder__result:hover,
+  .finder__result.is-active { background: rgba(114, 135, 245, 0.26); }
+
+  .finder__result-icon {
+    display: grid;
+    place-items: center;
+    width: 40px; height: 40px;
+    flex: none;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--pi-300);
+  }
+  .finder__result-text { display: grid; gap: 2px; min-width: 0; }
+  .finder__result-label {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .finder__result-tag { font-size: 12.5px; color: var(--pi-250); }
+  .finder__result-arrow {
+    margin-left: auto;
+    color: var(--pi-400);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .finder__result:hover .finder__result-arrow,
+  .finder__result.is-active .finder__result-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .finder__empty {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    padding: 18px 14px;
+    color: var(--pi-200);
+    font-size: 14px;
+  }
+  .finder__empty[hidden] { display: none; }
+
+  .finder__hint {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--pi-300);
+  }
+  .finder__hint a {
+    color: var(--c-white);
+    box-shadow: inset 0 -1px 0 0 currentColor;
+  }
+
+  /* ---- Actions ---- */
+  .hero__actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .hero__call { color: var(--pi-200); border-color: rgba(201, 213, 255, 0.35); }
+  .hero__call:hover { color: var(--c-white); }
+
+  /* ---- Broker figure ---- */
+  .hero__broker {
+    position: relative;
+    margin: clamp(56px, 8vw, 92px) auto 0;
+    width: min(calc(100% - var(--gutter) * 2), var(--container));
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 1800 / 760;
+  }
+  .hero__broker img {
+    width: 100%;
+    height: 112%;
+    margin-top: -6%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    will-change: transform;
+  }
+  .hero__broker-card {
+    position: absolute;
+    left: clamp(16px, 3vw, 40px);
+    bottom: clamp(16px, 3vw, 40px);
+    display: grid;
+    gap: 10px;
+    max-width: 320px;
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    background: rgba(10, 14, 36, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .hero__broker-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pi-300);
+  }
+  .hero__broker-line { font-size: 14px; color: var(--pi-150); }
+
+  @media (max-width: 900px) {
+    .hero { padding-top: 120px; }
+    .hero__broker { aspect-ratio: 4 / 3; }
+    .hero__broker-card { max-width: none; right: clamp(16px, 3vw, 40px); }
+  }
+  @media (max-width: 560px) {
+    .finder__result-tag { display: none; }
+  }
+</style>
