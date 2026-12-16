@@ -2,20 +2,24 @@
 /**
  * PI Insurance brand lockup — the real exports.
  *
- * Path data and the two fill sets live in src/data/logo.js. The light and
- * dark variants are genuinely different marks, not an inversion, so the
- * `tone` prop picks a fill set rather than flipping colours.
+ * Path data and fills live in src/data/logo.js.
  *
  * variant:
- *   "lockup"  — full mark: symbol + "simpleinsurance", divider, "PI insurance"
- *   "stacked" — symbol over "simpleinsurance" only (narrow / mobile)
+ *   "lockup"  — full mark: symbol + "PI insurance"
+ *   "stacked" — mobile mark. The supplied artwork has no stacked lockup
+ *               (the old "simpleinsurance" sub-wordmark is gone), so this
+ *               renders the symbol. Kept as its own name so call sites read
+ *               by intent rather than by what it happens to draw.
  *   "symbol"  — symbol tile only
  *
  * tone:
- *   "dark"  (default) — for light surfaces (PI-logo-white)
- *   "light"           — for PI/700+ surfaces (PI-logo-reserve-02)
+ *   "dark"  (default) — for light surfaces (PI-logo-main)
+ *   "light"           — for dark surfaces (PI-logo-reverse)
+ *
+ * The two lockups are identical apart from the "insurance" wordmark's
+ * colour, so `tone` swaps that fill alone — the tile stays ink on both.
  */
-import { logoPaths as P, logoFills, logoViewBox } from "../data/logo.js";
+import { logoPaths as P, logoFills as F, logoViewBox } from "../data/logo.js";
 
 interface Props {
   variant?: "lockup" | "stacked" | "symbol";
@@ -30,9 +34,10 @@ const {
   class: className = "",
 } = Astro.props;
 
-const c = tone === "light" ? logoFills.onDark : logoFills.onLight;
-const viewBox = logoViewBox[variant];
-const label = variant === "symbol" ? "PI Insurance mark" : "PI Insurance";
+const symbolOnly = variant !== "lockup";
+const viewBox = symbolOnly ? logoViewBox.symbol : logoViewBox.lockup;
+const ins = tone === "light" ? F.ins.onDark : F.ins.onLight;
+const label = symbolOnly ? "PI Insurance mark" : "PI Insurance";
 ---
 
 <svg
@@ -45,25 +50,18 @@ const label = variant === "symbol" ? "PI Insurance mark" : "PI Insurance";
   xmlns="http://www.w3.org/2000/svg"
 >
   <!-- symbol -->
-  <path d={P.tile} fill={c.tile} />
-  <path d={P.s1} fill={c.mark} />
-  <path d={P.s2} fill={c.mark} />
-  <path d={P.s3} fill={c.mark} />
-  <path d={P.s4} fill={c.mark} />
-  <path d={P.s5} fill={c.mark} />
-  <path d={P.dot} fill={c.dot} />
+  <path d={P.tile} fill={F.tile} />
+  <path d={P.s1} fill={F.mark} />
+  <path d={P.s2} fill={F.mark} />
+  <path d={P.s3} fill={F.mark} />
+  <path d={P.s4} fill={F.mark} />
+  <path d={P.s5} fill={F.mark} />
+  <path d={P.dot} fill={F.dot} />
 
-  {variant !== "symbol" && <path d={P.sub} fill={c.sub} />}
-
-  {variant === "lockup" && (
+  {!symbolOnly && (
     <>
-      <line x1="115" y1="0" x2="115" y2="136" stroke={c.rule} stroke-width="2" />
-      <path d={P.pi} fill={c.pi} />
-      <path d={P.ins} fill={c.ins} />
+      <path d={P.pi} fill={F.pi} />
+      <path d={P.ins} fill={ins} />
     </>
   )}
 </svg>
-
-<style>
-  svg { width: auto; display: block; }
-</style>
