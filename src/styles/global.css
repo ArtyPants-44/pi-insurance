@@ -4,6 +4,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Backstop: nothing may widen the page (phones zoom out to fit it).
+   clip, not hidden, so sticky positioning still works. */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--font-body);
   font-size: var(--size-body);
@@ -244,6 +247,12 @@ a { color: inherit; text-decoration: none; }
 [data-reveal="right"] { transform: translateX(30px); }
 [data-reveal="left"].is-visible,
 [data-reveal="right"].is-visible { transform: none; }
+/* On phones a sideways reveal parks content off the right edge until it
+   plays, which widens the page and makes mobile browsers zoom the whole
+   site out. Rise instead. */
+@media (max-width: 760px) {
+  [data-reveal="left"], [data-reveal="right"] { transform: translateY(26px); }
+}
 
 /* ---------- Accessibility ---------- */
 :focus-visible { outline: 2px solid var(--pi-500); outline-offset: 3px; }

@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { concepts } from "../data/content.js";
 import Eyebrow from "./Eyebrow.astro";
+import ClaimsCard from "./ClaimsCard.astro";
 
 /* The claims-made concept is the one people get wrong, and it is
    inherently a timeline, so it gets a wider card and a drawn one
@@ -33,40 +34,7 @@ const rest = concepts.filter((c) => !c.feature);
       </article>
 
       <!-- Feature: claims-made timeline -->
-      <article class="con-card con-card--feature" data-reveal style="--i:1">
-        <div class="con-card__text">
-          <span class="con-card__n" aria-hidden="true">02</span>
-          <h3 class="h4 con-card__title">{feature.title}</h3>
-          <p class="con-card__body">{feature.body}</p>
-          <a href={feature.href} class="link-arrow con-card__link">
-            Read more<span class="visually-hidden">: {feature.link}</span>
-            <Icon name="arrow-up-right" size={16} />
-          </a>
-        </div>
-
-        <div class="tl" data-reveal="scale" aria-hidden="true">
-          <span class="tl__rail"></span>
-          <span class="tl__fill"></span>
-
-          <div class="tl__point tl__point--a">
-            <span class="tl__dot"></span>
-            <span class="tl__year">2025</span>
-            <span class="tl__label">You do the work</span>
-          </div>
-          <div class="tl__point tl__point--b">
-            <span class="tl__dot"></span>
-            <span class="tl__year">2027</span>
-            <span class="tl__label">Client complains</span>
-          </div>
-          <div class="tl__badge">
-            <Icon name="shield" size={18} stroke={2.2} />
-            Your 2027 policy responds
-          </div>
-        </div>
-        <p class="tl__caption">
-          Cover has to be in force when the claim arrives — not when the work was done.
-        </p>
-      </article>
+      <ClaimsCard concept={feature} />
 
       <!-- 3, 4, 5 -->
       {rest.slice(1, 4).map((c, i) => (
@@ -151,106 +119,6 @@ const rest = concepts.filter((c) => !c.feature);
      the global :hover rule and strand the link on its resting tone. */
   .con-card__link { margin-top: auto; padding-top: 8px; --on-surface-accent: var(--pi-300); }
 
-  /* ---- Feature card ---- */
-  .con-card--feature {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    gap: 10px 32px;
-    padding: 30px;
-    background: linear-gradient(145deg, var(--pi-700), var(--pi-800) 70%);
-    border-color: rgba(174, 191, 255, 0.24);
-  }
-  .con-card__text { display: flex; flex-direction: column; gap: 10px; }
-
-  /* ---- Timeline ---- */
-  .tl {
-    position: relative;
-    align-self: center;
-    min-height: 150px;
-    padding: 30px 0 8px;
-  }
-  .tl__rail, .tl__fill {
-    position: absolute;
-    left: 6%; right: 6%;
-    top: 58px;
-    height: 2px;
-    border-radius: 2px;
-  }
-  .tl__rail { background: rgba(201, 213, 255, 0.22); }
-  .tl__fill {
-    background: linear-gradient(90deg, var(--pi-400), var(--pi-300));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 1.1s var(--ease-out) 260ms;
-  }
-  .tl.is-visible .tl__fill { transform: scaleX(1); }
-
-  .tl__point {
-    position: absolute;
-    top: 22px;
-    display: grid;
-    justify-items: center;
-    gap: 4px;
-    width: 120px;
-    text-align: center;
-  }
-  .tl__point--a { left: 0; }
-  .tl__point--b { right: 0; }
-
-  .tl__dot {
-    width: 14px; height: 14px;
-    border-radius: var(--radius-full);
-    background: var(--pi-300);
-    box-shadow: 0 0 0 5px rgba(174, 191, 255, 0.18);
-    transform: scale(0);
-    transition: transform 460ms var(--ease-out);
-  }
-  .tl.is-visible .tl__point--a .tl__dot { transition-delay: 200ms; transform: scale(1); }
-  .tl.is-visible .tl__point--b .tl__dot { transition-delay: 1.2s; transform: scale(1); }
-
-  .tl__year {
-    margin-top: 8px;
-    font-family: var(--font-primary);
-    font-weight: 800;
-    font-size: 19px;
-    letter-spacing: -0.02em;
-    color: var(--c-white);
-  }
-  .tl__label { font-size: 12px; color: var(--pi-250); line-height: 1.3; }
-
-  .tl__badge {
-    position: absolute;
-    left: 50%;
-    bottom: -2px;
-    transform: translateX(-50%) translateY(8px);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-radius: var(--radius-full);
-    background: rgba(10, 14, 36, 0.55);
-    border: 1px solid var(--pi-400);
-    color: var(--c-white);
-    font-size: 12.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    transition: opacity 500ms var(--ease-out) 1.45s,
-                transform 500ms var(--ease-out) 1.45s;
-  }
-  .tl.is-visible .tl__badge { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .tl__caption {
-    grid-column: 1 / -1;
-    margin-top: 6px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(174, 191, 255, 0.16);
-    font-size: 13px;
-    color: var(--pi-250);
-  }
-
   /* ---- Glossary ---- */
   .con-gloss {
     grid-column: span 2;
@@ -294,14 +162,10 @@ const rest = concepts.filter((c) => !c.feature);
 
   @media (max-width: 1040px) {
     .con__grid { grid-template-columns: repeat(2, 1fr); }
-    .con-card--feature, .con-gloss { grid-column: span 2; }
-    .con-card--feature { grid-template-columns: 1fr; gap: 24px; }
+    .con-gloss { grid-column: span 2; }
   }
   @media (max-width: 680px) {
     .con__grid { grid-template-columns: 1fr; }
-    .con-card--feature, .con-gloss { grid-column: span 1; }
-    .con-gloss { flex-wrap: wrap; gap: 14px; }
-    .tl__point { width: 100px; }
-    .tl__badge { font-size: 11.5px; }
+    .con-gloss { grid-column: span 1; flex-wrap: wrap; gap: 14px; }
   }
 </style>

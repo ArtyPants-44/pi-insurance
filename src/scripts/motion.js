@@ -1,4 +1,5 @@
 import { initFinder } from "./finder.js";
+import { initClaimsTimeline } from "./claims.js";
 
 /* ============================================================
    Motion layer
@@ -283,6 +284,7 @@ function initAccordion() {
 function init() {
   initReveal();
   initFinder();
+  initClaimsTimeline();
   initAccordion();
   initHeroVideo();
   initScrollParallax();
