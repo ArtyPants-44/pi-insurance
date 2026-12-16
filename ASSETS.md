@@ -5,8 +5,9 @@ in at these exact names and nothing else needs changing.
 
 | File | Used in | Size | Notes |
 |---|---|---|---|
-| `hero-engineer.jpg` | Hero broker figure | 1456×816 | **supplied** — exposure reduced ~0.47 EV; doubles as the video poster |
-| `hero-broker.mp4` | Hero broker figure | 1920×1080 | *optional* — see below |
+| `hero-pi.mp4` | Video header | 1280×720 | **supplied** — 2.3 MB source encoded to 520 KB |
+| `hero-pi.jpg` | Video header poster | 1280×720 | frame one of the video, so playback starts with no jump |
+| `hero-engineer.jpg` | *not on the page* | 1456×816 | supplied; retired from the hero when the video arrived, kept for reuse |
 | `step-occupation.jpg` | How it works — step 01 | 900×1000 | Portrait |
 | `step-enquiry.jpg` | How it works — step 02 | 900×1000 | Portrait |
 | `step-call.jpg` | How it works — step 03 | 900×1000 | Portrait |
@@ -16,20 +17,19 @@ in at these exact names and nothing else needs changing.
 
 ## Hero video
 
-The hero figure is already a video slot. Drop a loop in at
-`public/images/hero-broker.mp4` and flip `useVideo` to `true` at the top
-of `Hero.astro` — the jpg stays as the poster and as the no-JS fallback,
-and `motion.js` freezes the loop on the poster frame under
-`prefers-reduced-motion`.
+The header is the video, under a flat black scrim. Encode used: H.264,
+`-crf 27 -preset slow`, `yuv420p`, no audio track (autoplay needs it),
+`-movflags +faststart` so it starts before it finishes downloading.
+2.3 MB in, 520 KB out at the same 1280×720.
 
-Same encode settings that worked for the Simple Insurance hero: H.264,
-no audio track (autoplay needs this), `-crf 27`, `-movflags +faststart`.
-That took a 2.9 MB source down to 1.2 MB. Send the raw file and I'll
-compress it and pull the poster from frame one.
+The scrim is 0.66 rather than the frame's 0.63. Measured over every third
+frame, PI/500 "for your work" bottoms out at 2.91:1 at 0.63, where the
+man's head and the window sit behind it; 0.66 holds 3.19:1 or better (AA
+for large text). Every other piece of text on the video clears its AA bar
+with room to spare. If a replacement video is brighter behind the
+headline, re-run that check: `--hero-scrim` in `tokens.css` is the dial.
 
-Note the desktop crop is wide (1800:760) and keeps roughly the middle
-75% of the frame vertically — worth composing for if the video is shot
-fresh.
+Under `prefers-reduced-motion`, `motion.js` holds the poster frame.
 
 ## Logo
 
@@ -82,19 +82,20 @@ a CSS quarter-disc field. The real tile would be better.
 
 ## Icons
 
-Occupation tiles reuse the supplied Simple Insurance icon set. Several
-are stand-ins for occupations they don't literally depict:
+All 20 supplied filled icons live in `src/data/supplied-icons.js` (32px
+box, colour stripped, `fill="currentColor"`). The eleven from the Figma
+industry set landed here: marketing, business-report, manager, calculator,
+business-network, design, engineer, tools, general-ledger, it,
+programming. With `charity` and `house` already in, that is 13 of the 15
+industry icons; `professional` and `nailer` weren't needed.
 
-| Occupation | Icon used | Ideal |
-|---|---|---|
-| Management consultants | `briefcase` | fine |
-| IT consultants | `documents` | a monitor/terminal |
-| Engineers | `construction` | fine |
-| Architects | `commercial-property` | drafting/plans |
-| Recruitment consultants | `account-manager` | fine |
-| Bookkeepers and BAS agents | `jargon` | ledger/calculator |
-| Marketing consultants | `time-consuming` | megaphone/chart |
-| Project managers | `mining` | gantt/clipboard |
-| Real estate agents | `house` | fine |
+Every one of the 42 occupations and all six categories now use a supplied
+icon. No drawn stand-ins remain; the old stroked `briefcase` is deleted.
 
-Four of the nine want a purpose-drawn icon. Same filled style, 32px box.
+Not exported yet, and not needed by this page: the feature icons (policy,
+legal-compliance, agent, faqs-support, brief, document-edit,
+medical-care, medical-centre, clinic, documents, test-passed, profile)
+and the `arrows-default` set. The hero arrow is drawn from the
+`arrows-default` diag-right-up render — 19px round stroke in a 180px
+frame, arms the full width of the glyph. Send the SVG if you'd rather it
+be the export.

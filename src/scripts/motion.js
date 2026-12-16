@@ -1,3 +1,5 @@
+import { initFinder } from "./finder.js";
+
 /* ============================================================
    Motion layer
    - [data-reveal]        : fade/slide in once on entering viewport
@@ -228,107 +230,6 @@ function initHeroVideo() {
   video.removeAttribute("autoplay");
   video.pause();
   video.removeAttribute("loop");
-}
-
-/* ---------- 8. Occupation finder ----------
-   Live filter over the occupation list, with full keyboard support.
-   Matches the label and the extra `terms` on each entry, so "dev"
-   finds IT consultants and "payroll" finds bookkeepers. */
-function initFinder() {
-  const root = document.querySelector("[data-finder]");
-  if (!root) return;
-
-  const input = root.querySelector("[data-finder-input]");
-  const list = root.querySelector("[data-finder-results]");
-  const empty = root.querySelector("[data-finder-empty]");
-  const clear = root.querySelector("[data-finder-clear]");
-  const items = [...root.querySelectorAll("[data-finder-item]")];
-  if (!input || !list) return;
-
-  let active = -1;
-
-  const visible = () => items.filter((el) => !el.hidden);
-
-  const setActive = (i) => {
-    const vis = visible();
-    items.forEach((el) => {
-      el.classList.remove("is-active");
-      el.setAttribute("aria-selected", "false");
-    });
-    active = i;
-    if (i >= 0 && vis[i]) {
-      vis[i].classList.add("is-active");
-      vis[i].setAttribute("aria-selected", "true");
-      vis[i].scrollIntoView({ block: "nearest" });
-    }
-  };
-
-  const open = (state) => {
-    root.classList.toggle("is-open", state);
-    input.setAttribute("aria-expanded", String(state));
-    if (!state) setActive(-1);
-  };
-
-  const filter = () => {
-    const q = input.value.trim().toLowerCase();
-    root.classList.toggle("has-query", q.length > 0);
-
-    let shown = 0;
-    items.forEach((el) => {
-      const hay = (
-        (el.dataset.label || "") + " " + (el.dataset.terms || "")
-      ).toLowerCase();
-      // every word typed has to appear somewhere in the entry
-      const hit = q === "" || q.split(/\s+/).every((w) => hay.includes(w));
-      el.hidden = !hit;
-      if (hit) shown++;
-    });
-
-    if (empty) empty.hidden = shown !== 0;
-    setActive(-1);
-    open(true);
-  };
-
-  input.addEventListener("input", filter);
-  input.addEventListener("focus", () => {
-    root.classList.add("is-active");
-    open(true);
-  });
-
-  input.addEventListener("keydown", (e) => {
-    const vis = visible();
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      open(true);
-      setActive(active + 1 >= vis.length ? 0 : active + 1);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActive(active - 1 < 0 ? vis.length - 1 : active - 1);
-    } else if (e.key === "Enter") {
-      if (active >= 0 && vis[active]) {
-        e.preventDefault();
-        vis[active].click();
-      }
-    } else if (e.key === "Escape") {
-      open(false);
-      input.blur();
-    }
-  });
-
-  if (clear) {
-    clear.addEventListener("click", () => {
-      input.value = "";
-      filter();
-      input.focus();
-    });
-  }
-
-  document.addEventListener("click", (e) => {
-    if (!root.contains(e.target)) {
-      root.classList.remove("is-active");
-      open(false);
-    }
-  });
 }
 
 /* ---------- 9. FAQ accordion ----------

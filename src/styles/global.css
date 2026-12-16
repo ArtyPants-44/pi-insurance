@@ -100,9 +100,19 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- Primary CTA ----------
-   Inherited from Simple Insurance unchanged: the strongest family
-   tie between the two brands. Coral fill sweeps up on a slight
-   angle while a second deep-ink label cross-fades in. */
+   Figma button/CTA-primary-02, default -> hover, 800ms back easing.
+
+   Fill: a coral panel waits below the button, tilted -14deg. On hover it
+   rises, flattens to level and lightens to secondary-200, so the colour
+   arrives on an angle and settles flat. --cta-rest parks it just under
+   the edge, as in Figma, so it enters the moment it moves; at -14deg a
+   wider button lifts the tilted corner higher, so full-width buttons
+   park deeper (--cta-rest-wide).
+
+   Label: two copies stacked in a one-line clip window. The stack rolls
+   up 37px (one line + the 18px gap), so the white label leaves through
+   the top as the dark one arrives from below. Both copies are the same
+   text, so the button never changes size. */
 .cta {
   position: relative;
   display: inline-flex;
@@ -115,7 +125,6 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font-body);
   font-size: var(--cta-font-size);
   font-weight: var(--cta-weight);
-  line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
   overflow: hidden;
@@ -124,29 +133,42 @@ a { color: inherit; text-decoration: none; }
 .cta::before {
   content: "";
   position: absolute;
-  left: -20%;
-  width: 140%;
-  bottom: 0;
-  height: 240%;
+  left: 50%;
+  top: 50%;
+  width: 146.5%;
+  height: 205%;
   z-index: -1;
-  background: var(--c-secondary-200);
-  transform: translateY(115%) rotate(var(--cta-sweep-angle));
-  transform-origin: 50% 0%;
+  background-color: var(--cta-sweep-from);
+  transform: translate(-50%, -50%) translate(6.3%, var(--cta-rest, 103%)) rotate(var(--cta-sweep-angle)) scaleX(0.743);
+  transition: transform var(--dur-cta) var(--ease-cta),
+              background-color var(--dur-cta) var(--ease-cta);
+}
+.cta__label {
+  display: block;
+  height: 1.44em;          /* 23px window at 16px */
+  overflow: hidden;
+}
+.cta__roll {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125em;            /* 18px */
+  padding-top: 0.19em;     /* 3px: where Figma sets the label in its window */
   transition: transform var(--dur-cta) var(--ease-cta);
 }
-.cta__label { position: relative; display: grid; }
-.cta__label > span {
-  grid-area: 1 / 1;
-  transition: opacity var(--dur-cta) var(--ease-cta);
-}
-.cta__label-base { color: var(--c-white); opacity: 1; }
-.cta__label-hover { color: var(--pi-1000); opacity: 0; }
+.cta__roll > span { display: block; line-height: 1.21em; }
+.cta__label-base { color: var(--c-white); }
+.cta__label-hover { color: var(--cta-label-hover); }
 
 .cta:hover::before, .cta:focus-visible::before {
-  transform: translateY(10%) rotate(var(--cta-sweep-angle));
+  transform: translate(-50%, -50%) translate(0%, 0%) rotate(0deg) scaleX(1);
+  background-color: var(--cta-sweep-to);
 }
-.cta:hover .cta__label-base, .cta:focus-visible .cta__label-base { opacity: 0; }
-.cta:hover .cta__label-hover, .cta:focus-visible .cta__label-hover { opacity: 1; }
+.cta:hover .cta__roll, .cta:focus-visible .cta__roll {
+  transform: translateY(-2.335em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta::before, .cta__roll { transition-duration: 1ms; }
+}
 
 /* ---------- Secondary / ghost button ----------
    Inherits its text colour from the surface rule. */
@@ -248,4 +270,18 @@ a { color: inherit; text-decoration: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   [data-parallax] { transform: none !important; }
   .eyebrow::before { transform: scaleX(1) !important; }
+}
+
+/* Visually hidden, still read by screen readers (live regions, labels) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

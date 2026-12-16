@@ -31,6 +31,10 @@ const supplied = suppliedIcons[name];
 const VIEWBOX: Record<string, string> = {
   "arrow-up-right": "0 0 24 24",
   "arrow-up-right-bare": "6.548 6.193 12.258 12.258",
+  /* Figma arrows-default, state=diag-right-up: 19px round stroke in a
+     180px frame, measured from its render. Cropped to the stroke bounds
+     so `size` is the visible arrow. */
+  "arrow-chunky": "42 42 96 96",
 };
 const viewBox = supplied ? supplied.viewBox : (VIEWBOX[name] ?? "0 0 40 40");
 
@@ -54,20 +58,6 @@ const line = {
 >
   {supplied && <g fill="currentColor" set:html={supplied.shapes} />}
 
-  {name === "briefcase" && (
-    <g {...line}>
-      <rect x="4" y="12.5" width="32" height="21" rx="4.5" />
-      <path d="M15 12.5V9.5a3.5 3.5 0 0 1 3.5-3.5h3a3.5 3.5 0 0 1 3.5 3.5v3" />
-      <path d="M4 20.5c4.6 2.2 10 3.3 16 3.3s11.4-1.1 16-3.3" />
-      <path d="M18.4 23.4h3.2" />
-    </g>
-  )}
-
-
-
-
-
-
   {/* --- UI --- */}
   {/* Exported from Figma. Stroke weight is baked in at 1.93548 so it
       renders exactly as drawn at 24px; `stroke` prop is ignored here.
@@ -83,6 +73,17 @@ const line = {
     >
       <path d="M7.51562 17.4837L17.8382 7.16113M17.8382 14.9031V7.16113H10.0963" />
     </g>
+  )}
+
+  {name === "arrow-chunky" && (
+    <path
+      d="M51.5 127.5 128 51M51.5 51H128v76.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="19"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
   )}
 
   {name === "check" && (

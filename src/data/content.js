@@ -16,83 +16,132 @@ export const nav = [
   { label: "About", href: "/about/" },
 ];
 
-/* The hero search filters this list. `tag` is the line shown on the
-   occupation tiles; `terms` are extra match words so "dev" finds IT
-   consultants and "QS" finds quantity surveyors. */
-export const occupations = [
-  {
-    label: "Management consultants",
-    tag: "Usually asked for in client contracts",
-    href: "/management-consultants/",
-    icon: "briefcase",
-    popular: true,
-    terms: ["strategy", "business advisor", "advisory"],
-  },
-  {
-    label: "IT consultants",
-    tag: "Usually asked for in client contracts",
-    href: "/it-consultants/",
-    icon: "documents",
-    popular: true,
-    terms: ["developer", "software", "dev", "tech", "cyber", "data"],
-  },
-  {
-    label: "Engineers",
-    tag: "Often needed for registration and asked for in contracts",
-    href: "/engineers/",
-    icon: "construction",
-    popular: true,
-    terms: ["structural", "civil", "mechanical", "electrical", "RPEQ"],
-  },
-  {
-    label: "Architects",
-    tag: "Most state boards expect it",
-    href: "/architects/",
-    icon: "commercial-property",
-    popular: true,
-    terms: ["building design", "drafter", "draftsperson"],
-  },
-  {
-    label: "Recruitment consultants",
-    tag: "Usually asked for in client contracts",
-    href: "/recruitment-consultants/",
-    icon: "account-manager",
-    popular: true,
-    terms: ["recruiter", "talent", "HR", "labour hire"],
-  },
-  {
-    label: "Bookkeepers and BAS agents",
-    tag: "Required for registered BAS agents",
-    href: "/bookkeepers/",
-    icon: "jargon",
-    popular: true,
-    terms: ["accountant", "tax agent", "payroll", "BAS", "TPB"],
-  },
-  {
-    label: "Marketing consultants",
-    tag: "Usually asked for in client contracts",
-    href: "/marketing-consultants/",
-    icon: "time-consuming",
-    popular: true,
-    terms: ["agency", "advertising", "brand", "SEO", "media"],
-  },
-  {
-    label: "Project managers",
-    tag: "Usually asked for in client contracts",
-    href: "/project-managers/",
-    icon: "mining",
-    popular: true,
-    terms: ["PM", "superintendent", "contract administrator"],
-  },
-  {
-    label: "Real estate agents",
-    tag: "Check your state and industry body",
-    href: "/real-estate-agents/",
-    icon: "house",
-    popular: true,
-    terms: ["property manager", "strata", "valuer", "buyers agent"],
-  },
+/* Occupation categories, in the order piinsurance.com.au/occupations/
+   lists them. `icon` heads the group in the finder's results. */
+export const occupationCategories = [
+  { id: "business", label: "Business and consulting", icon: "business-report" },
+  { id: "construction", label: "Construction, design and engineering", icon: "engineer" },
+  { id: "tech", label: "Technology and IT", icon: "programming" },
+  { id: "finance", label: "Finance", icon: "calculator" },
+  { id: "property", label: "Property and real estate", icon: "house" },
+  { id: "health", label: "Health and care", icon: "charity" },
 ];
+
+/* All 42 occupations from piinsurance.com.au/occupations/, with each
+   one's live page. The hero finder searches every entry.
+
+   - `popular` marks the nine most-asked, shown as tiles and as the
+     finder's default list. Their `tag` lines are the live homepage's,
+     word for word; the other 33 have no tag on the live site, so the
+     finder shows their category instead of inventing one.
+   - `terms` are extra match words, so "dev" finds software developers,
+     "QS" finds quantity surveyors and "tax" finds accountants. Labels
+     and category names are searched too, so these only add what a
+     person might type that isn't already in the name. */
+export const occupations = [
+  // ---- Business and consulting ----
+  { label: "Management consultants", category: "business", href: "/management-consultants/", icon: "business-report", popular: true,
+    tag: "Usually asked for in client contracts", terms: ["strategy", "business advisor", "advisory", "consulting"] },
+  { label: "Marketing consultants", category: "business", href: "/marketing-consultants/", icon: "marketing", popular: true,
+    tag: "Usually asked for in client contracts", terms: ["digital marketing", "social media", "seo", "advertising", "brand", "pr", "agency"] },
+  { label: "Recruitment consultants", category: "business", href: "/recruitment-consultants/", icon: "manager", popular: true,
+    tag: "Usually asked for in client contracts", terms: ["recruiter", "headhunter", "staffing", "labour hire", "talent"] },
+  { label: "Project managers", category: "business", href: "/project-managers/", icon: "business-network", popular: true,
+    tag: "Usually asked for in client contracts", terms: ["pm", "program manager", "delivery", "contract manager"] },
+  { label: "HR consultants", category: "business", href: "/hr-consultants/", icon: "manager",
+    terms: ["human resources", "people and culture", "workplace relations", "ir"] },
+  { label: "Trainers and coaches", category: "business", href: "/trainers-and-coaches/", icon: "account-manager",
+    terms: ["trainer", "coach", "business coach", "life coach", "facilitator", "rto", "educator", "mentor"] },
+  { label: "Graphic designers", category: "business", href: "/graphic-designers/", icon: "design",
+    terms: ["designer", "illustrator", "branding", "creative", "art director"] },
+  { label: "Risk and compliance consultants", category: "business", href: "/risk-and-compliance-consultants/", icon: "documents",
+    terms: ["risk", "compliance", "governance", "audit", "whs", "safety", "iso"] },
+  { label: "Business analysts", category: "business", href: "/business-analysts/", icon: "business-report",
+    terms: ["ba", "analyst", "requirements", "process improvement"] },
+  { label: "Copywriters and content writers", category: "business", href: "/copywriters/", icon: "jargon",
+    terms: ["copywriter", "writer", "content", "editor", "journalist", "blogger"] },
+  { label: "Event planners", category: "business", href: "/event-planners/", icon: "time-consuming",
+    terms: ["events", "event manager", "wedding planner", "conference"] },
+  { label: "Translators and interpreters", category: "business", href: "/translators-and-interpreters/", icon: "jargon",
+    terms: ["translator", "interpreter", "naati", "language"] },
+
+  // ---- Construction, design and engineering ----
+  { label: "Engineers", category: "construction", href: "/engineers/", icon: "engineer", popular: true,
+    tag: "Often needed for registration and asked for in contracts", terms: ["civil", "mechanical", "electrical", "rpeq", "geotechnical", "hydraulic"] },
+  { label: "Structural engineers", category: "construction", href: "/structural-engineers/", icon: "engineer",
+    terms: ["structural", "rpeq", "building engineer"] },
+  { label: "Architects", category: "construction", href: "/architects/", icon: "commercial-property", popular: true,
+    tag: "Most state boards expect it", terms: ["architecture", "landscape architect"] },
+  { label: "Building designers and drafters", category: "construction", href: "/building-designers/", icon: "design",
+    terms: ["drafter", "draftsperson", "draftsman", "drafting", "building design", "cad"] },
+  { label: "Building surveyors and certifiers", category: "construction", href: "/building-certifiers/", icon: "construction",
+    terms: ["certifier", "building surveyor", "private certifier", "inspector", "approvals"] },
+  { label: "Bushfire and planning consultants", category: "construction", href: "/bushfire-consultants/", icon: "house",
+    terms: ["bushfire", "bal", "town planner", "planning", "planning permit", "da"] },
+  { label: "Arborists", category: "construction", href: "/arborists/", icon: "tools",
+    terms: ["tree", "arborist report", "tree surgeon", "horticulture"] },
+  { label: "Quantity surveyors", category: "construction", href: "/quantity-surveyors/", icon: "calculator",
+    terms: ["qs", "cost estimator", "estimating", "depreciation"] },
+  { label: "Interior designers", category: "construction", href: "/interior-designers/", icon: "design",
+    terms: ["interiors", "interior design", "decorator", "fit-out", "fitout"] },
+  { label: "Environmental consultants", category: "construction", href: "/environmental-consultants/", icon: "business-report",
+    terms: ["environmental", "ecologist", "contamination", "sustainability", "acoustic"] },
+  { label: "NABERS assessors", category: "construction", href: "/nabers-assessors/", icon: "calculator",
+    terms: ["nabers", "energy rating", "nathers", "sustainability assessor"] },
+
+  // ---- Technology and IT ----
+  { label: "IT consultants", category: "tech", href: "/it-consultants/", icon: "it", popular: true,
+    tag: "Usually asked for in client contracts", terms: ["it", "tech", "technology consultant", "contractor"] },
+  { label: "Software developers and SaaS", category: "tech", href: "/software-developers/", icon: "programming",
+    terms: ["developer", "dev", "software", "saas", "programmer", "engineer", "app", "coder"] },
+  { label: "Cyber security consultants", category: "tech", href: "/cyber-security-consultants/", icon: "it",
+    terms: ["cyber", "security", "infosec", "penetration tester", "pen test"] },
+  { label: "Web developers and designers", category: "tech", href: "/web-developers/", icon: "programming",
+    terms: ["web", "website", "wordpress", "shopify", "front end", "frontend", "dev", "web designer"] },
+  { label: "Managed service providers (MSPs)", category: "tech", href: "/managed-service-providers/", icon: "it",
+    terms: ["msp", "managed services", "outsourced it"] },
+  { label: "Data and AI consultants", category: "tech", href: "/data-and-ai-consultants/", icon: "business-report",
+    terms: ["data", "ai", "machine learning", "ml", "analytics", "data scientist", "bi"] },
+  { label: "Cloud and infrastructure consultants", category: "tech", href: "/cloud-consultants/", icon: "it",
+    terms: ["cloud", "aws", "azure", "devops", "infrastructure", "network"] },
+  { label: "UX and UI designers", category: "tech", href: "/ux-designers/", icon: "design",
+    terms: ["ux", "ui", "product designer", "user experience", "designer"] },
+  { label: "IT support and technicians", category: "tech", href: "/it-support/", icon: "tools",
+    terms: ["it support", "technician", "helpdesk", "help desk", "computer repair"] },
+
+  // ---- Finance ----
+  { label: "Bookkeepers and BAS agents", category: "finance", href: "/bookkeepers/", icon: "general-ledger", popular: true,
+    tag: "Required for registered BAS agents", terms: ["bookkeeper", "bas", "payroll", "xero", "myob"] },
+  { label: "Accountants and tax agents", category: "finance", href: "/accountants/", icon: "calculator",
+    terms: ["accountant", "tax", "tax agent", "cpa", "ca", "smsf"] },
+  { label: "Mortgage and finance brokers", category: "finance", href: "/mortgage-brokers/", icon: "general-ledger",
+    terms: ["mortgage broker", "finance broker", "home loans", "lending", "broker"] },
+
+  // ---- Property and real estate ----
+  { label: "Real estate agents", category: "property", href: "/real-estate-agents/", icon: "house", popular: true,
+    tag: "Check your state and industry body", terms: ["real estate", "agent", "sales agent", "realestate"] },
+  { label: "Property managers", category: "property", href: "/property-managers/", icon: "commercial-property",
+    terms: ["property manager", "rentals", "leasing"] },
+  { label: "Strata managers", category: "property", href: "/strata-managers/", icon: "commercial-property",
+    terms: ["strata", "body corporate", "owners corporation"] },
+  { label: "Buyers agents", category: "property", href: "/buyers-agents/", icon: "house",
+    terms: ["buyers advocate", "buyer's agent", "property advocate"] },
+  { label: "Valuers", category: "property", href: "/valuers/", icon: "calculator",
+    terms: ["valuer", "valuation", "property valuer", "appraiser"] },
+
+  // ---- Health and care ----
+  { label: "Allied health practitioners", category: "health", href: "/allied-health/", icon: "charity",
+    terms: ["allied health", "physio", "physiotherapist", "psychologist", "occupational therapist", "ot", "speech pathologist", "dietitian", "chiro", "podiatrist", "counsellor"] },
+  { label: "NDIS providers", category: "health", href: "/ndis-providers/", icon: "charity",
+    terms: ["ndis", "disability", "support worker", "support coordinator", "plan manager"] },
+];
+
+/* The nine most-asked, in the live homepage's order. */
+export const popularOccupations = [
+  "Management consultants", "IT consultants", "Engineers", "Architects",
+  "Recruitment consultants", "Bookkeepers and BAS agents",
+  "Marketing consultants", "Project managers", "Real estate agents",
+].map((l) => occupations.find((o) => o.label === l));
 
 /* "How PI works, in plain English" — six concepts. */
 export const concepts = [

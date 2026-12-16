@@ -38,6 +38,19 @@
   --pi-950: #13193b;
   --pi-1000: #0a0e24;
 
+  /* ---- Video header (Figma 1807:12441) ----
+     Values sit on the darkened video rather than on a surface, so they
+     are named for that job. */
+  /* Frame is 0.63. Measured over the whole clip, PI/500 "for your work"
+     then bottoms out at 2.91:1 where the man's head and the window sit
+     behind it; 0.66 holds it at 3.19:1 or better (AA large text) and is
+     visually the same. */
+  --hero-scrim: rgba(0, 0, 0, 0.66);
+  --hero-field-bg: rgba(0, 0, 0, 0.6);
+  --hero-field-line: #4a5173;
+  --hero-button-line: #535b7c;
+  --hero-placeholder: #858eac;
+
   /* ---- Parent brand (Simple Insurance) ----
      Used only where Simple is the one speaking: the "Arranged by"
      panel and the hero broker card. Values are taken from the Simple
@@ -121,7 +134,7 @@
   --cta-font-size: 16px;
   --cta-weight: 700;
   --cta-pad-x: 26px;
-  --cta-pad-y: 14px;
+  --cta-pad-y: 13.5px;  /* 23px label window + 27 = 50px, as drawn */
 
   /* ---- Nav ---- */
   --nav-link-size: 16px;
@@ -140,9 +153,16 @@
   --dur-slow: 900ms;
 
   /* CTA hover — Figma button/CTA-primary-02, Smart animate, 800ms */
-  --ease-cta: cubic-bezier(0.42, 0, 0.58, 1);
+  /* Figma's EASE_IN_AND_OUT_BACK, from the button/CTA-primary-02 hover
+     interaction: dips before it moves and overshoots before it settles. */
+  --ease-cta: cubic-bezier(0.7, -0.4, 0.4, 1.4);
   --dur-cta: 800ms;
-  --cta-sweep-angle: -3.5deg;
+  --cta-sweep-angle: -13.98deg;          /* rest tilt, flattens to 0 on hover */
+  --cta-sweep-from: var(--c-secondary-400);  /* coral leading edge */
+  --cta-sweep-to: var(--c-secondary-200);    /* settled hover fill */
+  --cta-label-hover: var(--simple-ink);
+  --cta-rest: 103%;       /* hidden at rest up to a 4.7:1 button */
+  --cta-rest-wide: 122%;  /* full-width buttons, up to about 8:1 */
 }
 
 /* Fluid heading sizes — the Figma values are the 1440px ceiling. */

@@ -1,6 +1,5 @@
 ---
 import Brand from "./Brand.astro";
-import Icon from "./Icon.astro";
 import Cta from "./Cta.astro";
 import { nav, phone } from "../data/content.js";
 ---
@@ -20,9 +19,9 @@ import { nav, phone } from "../data/content.js";
       </button>
 
       <a href="#top" class="nav__logo" aria-label="PI Insurance — home">
-        <span class="nav__logo-lockup"><Brand variant="lockup" height={42} /></span>
+        <span class="nav__logo-lockup"><Brand variant="lockup" height={40} /></span>
         <span class="nav__logo-lockup nav__logo-lockup--light">
-          <Brand variant="lockup" tone="light" height={42} />
+          <Brand variant="lockup" tone="light" height={40} />
         </span>
         <span class="nav__logo-stacked"><Brand variant="stacked" height={40} /></span>
       </a>
@@ -34,11 +33,7 @@ import { nav, phone } from "../data/content.js";
       </nav>
 
       <div class="nav__actions">
-        <a href={phone.href} class="nav__phone">
-          <Icon name="phone" size={18} stroke={2.4} />
-          <span>{phone.display}</span>
-        </a>
-        <Cta label="Make an enquiry" href="/enquiry/" class="nav__cta" />
+        <Cta label="Get Started" href="/enquiry/" class="nav__cta" />
       </div>
     </div>
   </div>
@@ -52,7 +47,7 @@ import { nav, phone } from "../data/content.js";
 
     <div class="nav__panel-foot">
       <a href={phone.href} class="nav__panel-phone">{phone.display}</a>
-      <Cta label="Make an enquiry" href="/enquiry/" class="nav__panel-cta" />
+      <Cta label="Get Started" href="/enquiry/" class="nav__panel-cta" />
     </div>
   </div>
 </header>
@@ -60,7 +55,7 @@ import { nav, phone } from "../data/content.js";
 <style>
   .nav {
     position: fixed;
-    inset: 16px 0 auto 0;
+    inset: 20px 0 auto 0;   /* frame: 20px from the top */
     z-index: 100;
     transition: inset var(--dur-mid) var(--ease-out);
   }
@@ -71,27 +66,24 @@ import { nav, phone } from "../data/content.js";
     display: flex;
     align-items: center;
     gap: 24px;
-    padding: 9px 9px 9px 20px;
+    max-width: 1128px;
+    margin-inline: auto;
+    padding: 12px;
     border-radius: var(--radius-nav);
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    background: var(--c-white);
     box-shadow: 0 2px 10px -4px rgba(10, 14, 36, 0.18);
     transition: background var(--dur-mid) var(--ease-out),
                 box-shadow var(--dur-mid) var(--ease-out);
   }
   .nav.is-stuck .nav__pill {
-    background: rgba(255, 255, 255, 0.95);
     box-shadow: 0 14px 40px -18px rgba(10, 14, 36, 0.5);
   }
   .nav.is-open .nav__pill {
     background: transparent;
     box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
-  .nav__logo { display: flex; align-items: center; flex: none; }
+  .nav__logo { display: flex; align-items: center; flex: none; padding-left: 4px; }
   .nav__logo-lockup--light,
   .nav__logo-stacked { display: none; }
 
@@ -134,14 +126,15 @@ import { nav, phone } from "../data/content.js";
     align-items: center;
     gap: var(--nav-gap);
     margin-inline: auto;
+    padding-top: 6px;   /* frame sits the labels just below centre, on their underline */
   }
   .nav__link {
     position: relative;
     font-family: var(--font-primary);
-    font-size: var(--nav-link-size);
-    font-weight: var(--nav-link-weight);
-    color: var(--pi-900);
-    padding-block: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--simple-ink);
+    padding-block: 4px 6px;
     white-space: nowrap;
   }
   .nav__link::after {
@@ -149,27 +142,21 @@ import { nav, phone } from "../data/content.js";
     position: absolute;
     left: 0; bottom: 0;
     width: 100%; height: 2px;
-    background: var(--pi-500);
+    background: var(--simple-ink);
+    opacity: 0;
     transform: scaleX(0);
-    transform-origin: right;
-    transition: transform var(--dur-mid) var(--ease-out);
+    transform-origin: left;
+    /* Figma: hover → underline, Smart Animate, ease-out, 300ms */
+    transition: transform 300ms cubic-bezier(0, 0, 0.58, 1),
+                opacity 300ms cubic-bezier(0, 0, 0.58, 1);
   }
-  .nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav__link:hover::after,
+  .nav__link:focus-visible::after { transform: scaleX(1); opacity: 1; }
 
   .nav__actions { display: flex; align-items: center; gap: 14px; flex: none; }
 
-  .nav__phone {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--pi-800);
-    transition: color var(--dur-fast) var(--ease-out);
-  }
-  .nav__phone:hover { color: var(--pi-500); }
 
-  :global(.nav__cta) { padding: 11px 20px; }
+  :global(.nav__cta) { min-width: 155px; padding: 8.5px 14px; }
 
   /* ---- Panel ---- */
   .nav__panel {
@@ -224,6 +211,7 @@ import { nav, phone } from "../data/content.js";
     color: var(--pi-400);
   }
   :global(.nav__panel-cta) {
+    --cta-rest: var(--cta-rest-wide);
     width: 100%;
     padding-block: 18px;
     border-radius: var(--radius-cta);
@@ -250,11 +238,10 @@ import { nav, phone } from "../data/content.js";
     .nav.is-open .nav__logo-stacked { display: none; }
     .nav.is-open .nav__logo-lockup--light { display: block; }
 
-    :global(.nav__cta) { padding: 10px 16px; font-size: 15px; }
+    :global(.nav__cta) { min-width: 0; padding: 8.5px 14px; font-size: 15px; }
     .nav.is-open :global(.nav__cta) { display: none; }
   }
 
-  @media (min-width: 1280px) { .nav__phone { display: flex; } }
 
   @media (prefers-reduced-motion: reduce) {
     .nav__panel-link { opacity: 1; transform: none; }
