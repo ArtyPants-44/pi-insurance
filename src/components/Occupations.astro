@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { popularOccupations as occupations } from "../data/content.js";
 import Eyebrow from "./Eyebrow.astro";
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="occ section surface-tint-deep" id="occupations">
@@ -14,7 +15,7 @@ import Eyebrow from "./Eyebrow.astro";
           <em class="line">occupations</em>
         </h2>
       </div>
-      <a href="/occupations/" class="link-arrow occ__all" data-reveal style="--i:1">
+      <a href={`${base}occupations/`} class="link-arrow occ__all" data-reveal style="--i:1">
         See all occupations
         <Icon name="arrow-up-right" size={18} />
       </a>

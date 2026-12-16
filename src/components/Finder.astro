@@ -18,6 +18,7 @@ import { occupations, occupationCategories, popularOccupations } from "../data/c
 const total = occupations.length;
 const popularRank = new Map(popularOccupations.map((o, i) => [o.label, i]));
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const base = import.meta.env.BASE_URL;
 ---
 
 <div class="finder" data-finder>
@@ -104,7 +105,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
           Nothing matches “<span data-finder-echo></span>” yet. We arrange
           cover for far more occupations than this list.
         </p>
-        <a href="/enquiry/" class="link-arrow">
+        <a href={`${base}enquiry/`} class="link-arrow">
           Tell us what you do
           <Icon name="arrow-up-right" size={16} />
         </a>
@@ -115,7 +116,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
           Browse all {total} occupations
           <Icon name="arrow-up-right" size={16} />
         </button>
-        <a href="/occupations/" class="finder__page" data-finder-page hidden>
+        <a href={`${base}occupations/`} class="finder__page" data-finder-page hidden>
           Open the occupations page
           <Icon name="arrow-up-right" size={16} />
         </a>
@@ -124,7 +125,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
   </div>
 
   <p class="finder__hint" id="occupation-hint">
-    Nine most-asked occupations. <a href="/occupations/" data-finder-all>See all occupations</a>
+    Nine most-asked occupations. <a href={`${base}occupations/`} data-finder-all>See all occupations</a>
   </p>
   <p class="sr-only" aria-live="polite" data-finder-live></p>
 </div>

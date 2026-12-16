@@ -3,6 +3,7 @@ import Icon from "./Icon.astro";
 import Cta from "./Cta.astro";
 import { steps } from "../data/content.js";
 import Eyebrow from "./Eyebrow.astro";
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="stp section surface-tint" id="how-it-works">
@@ -60,8 +61,8 @@ import Eyebrow from "./Eyebrow.astro";
     </div>
 
     <div class="stp__cta" data-reveal>
-      <Cta label="Make an enquiry" href="/enquiry/" />
-      <a href="/occupations/" class="link-arrow">
+      <Cta label="Make an enquiry" href={`${base}enquiry/`} />
+      <a href={`${base}occupations/`} class="link-arrow">
         Or start from your occupation
         <Icon name="arrow-up-right" size={16} />
       </a>

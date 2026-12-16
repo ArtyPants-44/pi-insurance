@@ -14,6 +14,7 @@ import Icon from "./Icon.astro";
 import Cta from "./Cta.astro";
 import Finder from "./Finder.astro";
 import { phone } from "../data/content.js";
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="hero" id="top">
@@ -27,10 +28,10 @@ import { phone } from "../data/content.js";
       loop
       playsinline
       preload="auto"
-      poster="/images/hero-pi.jpg"
+      poster={`${base}images/hero-pi.jpg`}
       disablepictureinpicture
     >
-      <source src="/images/hero-pi.mp4" type="video/mp4" />
+      <source src={`${base}images/hero-pi.mp4`} type="video/mp4" />
     </video>
     <span class="hero__scrim"></span>
   </div>
@@ -54,7 +55,7 @@ import { phone } from "../data/content.js";
       <span class="hero__arrow" data-cursor-parallax="40" aria-hidden="true">
         <Icon name="arrow-chunky" size={96} />
       </span>
-      <Cta label="Get Started" href="/enquiry/" class="hero__cta" />
+      <Cta label="Get Started" href={`${base}enquiry/`} class="hero__cta" />
       <a href={phone.href} class="hero__call" aria-label={`Call a broker on ${phone.display}`}>
         <Icon name="phone" size={18} stroke={3} />
         Call {phone.display}

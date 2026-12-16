@@ -6,15 +6,36 @@
  * edited without compliance sign-off.
  */
 
+/* Route and asset paths below are written exactly as they appear on
+   piinsurance.com.au. `prefix` rewrites them for the deploy base so they
+   resolve under a project subpath such as /pi-insurance/; deployed at root
+   BASE_URL is "/" and they come through unchanged. tel: links and anything
+   not starting with "/" are left alone. */
+const BASE = import.meta.env.BASE_URL;
+const withBase = (v) =>
+  typeof v === "string" && v.startsWith("/") ? BASE + v.slice(1) : v;
+const prefix = (x) =>
+  Array.isArray(x)
+    ? x.map(prefix)
+    : x && typeof x === "object"
+      ? Object.fromEntries(
+          Object.entries(x).map(([k, v]) => [
+            k,
+            k === "href" || k === "image" ? withBase(v) : prefix(v),
+          ])
+        )
+      : x;
+
+
 export const phone = { display: "0481 784 456", href: "tel:+61481784456" };
 
-export const nav = [
+export const nav = prefix([
   { label: "Occupations", href: "/occupations/" },
   { label: "Cost", href: "/cost/" },
   { label: "How much cover", href: "/how-much-cover/" },
   { label: "Contract says PI", href: "/contract-requirements/" },
   { label: "About", href: "/about/" },
-];
+]);
 
 /* Occupation categories, in the order piinsurance.com.au/occupations/
    lists them. `icon` heads the group in the finder's results. */
@@ -38,7 +59,7 @@ export const occupationCategories = [
      "QS" finds quantity surveyors and "tax" finds accountants. Labels
      and category names are searched too, so these only add what a
      person might type that isn't already in the name. */
-export const occupations = [
+export const occupations = prefix([
   // ---- Business and consulting ----
   { label: "Management consultants", category: "business", href: "/management-consultants/", icon: "business-report", popular: true,
     tag: "Usually asked for in client contracts", terms: ["strategy", "business advisor", "advisory", "consulting"] },
@@ -134,7 +155,7 @@ export const occupations = [
     terms: ["allied health", "physio", "physiotherapist", "psychologist", "occupational therapist", "ot", "speech pathologist", "dietitian", "chiro", "podiatrist", "counsellor"] },
   { label: "NDIS providers", category: "health", href: "/ndis-providers/", icon: "charity",
     terms: ["ndis", "disability", "support worker", "support coordinator", "plan manager"] },
-];
+]);
 
 /* The nine most-asked, in the live homepage's order. */
 export const popularOccupations = [
@@ -144,7 +165,7 @@ export const popularOccupations = [
 ].map((l) => occupations.find((o) => o.label === l));
 
 /* "How PI works, in plain English" — six concepts. */
-export const concepts = [
+export const concepts = prefix([
   {
     title: "It covers claims, not the year you did the work",
     body: "PI responds to claims made against you, and notified to the insurer, while the policy is in force. It can pay to defend you and any compensation, up to your limit.",
@@ -182,9 +203,9 @@ export const concepts = [
     href: "/what-to-do-if-a-client-complains/",
     link: "If a client complains",
   },
-];
+]);
 
-export const steps = [
+export const steps = prefix([
   {
     n: "01",
     title: "Pick your occupation.",
@@ -206,9 +227,9 @@ export const steps = [
     image: "/images/step-call.jpg",
     alt: "An insurance broker on a call, going through quotes",
   },
-];
+]);
 
-export const caseStudies = [
+export const caseStudies = prefix([
   {
     title:
       "How can a NSW engineer doing strata defect and remediation work get higher PI limits?",
@@ -229,7 +250,7 @@ export const caseStudies = [
     href: "/marketing-agency-case-study/",
     tag: "Marketing",
   },
-];
+]);
 
 export const faqs = [
   {
@@ -242,7 +263,7 @@ export const faqs = [
   },
 ];
 
-export const footerLinks = {
+export const footerLinks = prefix({
   "PI Insurance": [
     { label: "All occupations", href: "/occupations/" },
     { label: "Make an enquiry", href: "/enquiry/" },
@@ -270,4 +291,4 @@ export const footerLinks = {
     { label: "Financial Services Guide (PDF)", href: "/docs/simple-insurance-fsg.pdf" },
     { label: "Documents", href: "/documents/" },
   ],
-};
+});

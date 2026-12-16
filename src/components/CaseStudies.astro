@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { caseStudies } from "../data/content.js";
 import Eyebrow from "./Eyebrow.astro";
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="cs section surface-white" id="case-studies">
@@ -14,7 +15,7 @@ import Eyebrow from "./Eyebrow.astro";
           <em class="line">examples</em>
         </h2>
       </div>
-      <a href="/case-studies/" class="link-arrow" data-reveal style="--i:1">
+      <a href={`${base}case-studies/`} class="link-arrow" data-reveal style="--i:1">
         See all case studies
         <Icon name="arrow-up-right" size={18} />
       </a>

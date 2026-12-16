@@ -9,6 +9,7 @@ import ClaimsCard from "./ClaimsCard.astro";
    rather than another paragraph. */
 const feature = concepts.find((c) => c.feature);
 const rest = concepts.filter((c) => !c.feature);
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="con section surface-deep" id="how-pi-works">
@@ -61,7 +62,7 @@ const rest = concepts.filter((c) => !c.feature);
       </article>
 
       <!-- Glossary -->
-      <a href="/glossary/" class="con-gloss" data-reveal style="--i:1">
+      <a href={`${base}glossary/`} class="con-gloss" data-reveal style="--i:1">
         <span class="con-gloss__num">61</span>
         <span class="con-gloss__text">
           <strong>PI glossary</strong>

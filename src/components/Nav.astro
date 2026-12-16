@@ -2,6 +2,7 @@
 import Brand from "./Brand.astro";
 import Cta from "./Cta.astro";
 import { nav, phone } from "../data/content.js";
+const base = import.meta.env.BASE_URL;
 ---
 
 <header class="nav" data-nav>
@@ -33,7 +34,7 @@ import { nav, phone } from "../data/content.js";
       </nav>
 
       <div class="nav__actions">
-        <Cta label="Get Started" href="/enquiry/" class="nav__cta" />
+        <Cta label="Get Started" href={`${base}enquiry/`} class="nav__cta" />
       </div>
     </div>
   </div>
@@ -47,7 +48,7 @@ import { nav, phone } from "../data/content.js";
 
     <div class="nav__panel-foot">
       <a href={phone.href} class="nav__panel-phone">{phone.display}</a>
-      <Cta label="Get Started" href="/enquiry/" class="nav__panel-cta" />
+      <Cta label="Get Started" href={`${base}enquiry/`} class="nav__panel-cta" />
     </div>
   </div>
 </header>

@@ -4,12 +4,13 @@ import Cta from "./Cta.astro";
 import SimpleBrand from "./SimpleBrand.astro";
 import { phone } from "../data/content.js";
 import Eyebrow from "./Eyebrow.astro";
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="brk surface-deepest" id="contact">
   <div class="brk__media" aria-hidden="true">
     <img
-      src="/images/broker-alex.jpg"
+      src={`${base}images/broker-alex.jpg`}
       alt=""
       data-parallax="0.09"
       loading="lazy" decoding="async"
@@ -30,7 +31,7 @@ import Eyebrow from "./Eyebrow.astro";
       </p>
 
       <div class="brk__actions" data-reveal style="--i:3">
-        <Cta label="Make an enquiry" href="/enquiry/" />
+        <Cta label="Make an enquiry" href={`${base}enquiry/`} />
         <a href={phone.href} class="btn-ghost brk__call">
           <Icon name="phone" size={18} stroke={2.4} />
           Call {phone.display}
