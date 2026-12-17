@@ -4,13 +4,20 @@ import Cta from "./Cta.astro";
 import SimpleBrand from "./SimpleBrand.astro";
 import { phone } from "../data/content.js";
 import Eyebrow from "./Eyebrow.astro";
+/* Imported rather than referenced out of public/, so Vite fingerprints it and
+   a re-treated photo can never be served from cache under the old URL.
+   Darkened and flattened on the way in (mean 124 -> 71, stddev 59 -> 23) so
+   it sits under the scrim without competing with the copy. */
+import brokerImg from "../assets/broker-meeting.jpg";
 const base = import.meta.env.BASE_URL;
 ---
 
 <section class="brk surface-deepest" id="contact">
   <div class="brk__media" aria-hidden="true">
     <img
-      src={`${base}images/broker-alex.jpg`}
+      src={brokerImg.src}
+      width={brokerImg.width}
+      height={brokerImg.height}
       alt=""
       data-parallax="0.09"
       loading="lazy" decoding="async"
